@@ -40,7 +40,7 @@ final class RouteTest extends TestCase {
         $route = new Route(path: '/blog/{section}/{slug}', name: 'article');
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('The following parameters are missing for generating the route "article": section, slug.');
+        $this->expectExceptionMessageIs('The following parameters are missing for generating the route "article": section, slug.');
 
         $route->getURL();
     }
@@ -52,7 +52,7 @@ final class RouteTest extends TestCase {
         $route = new Route('/blog/{id<\d+>}');
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('The "id" route parameter value given does not match the regular expression.');
+        $this->expectExceptionMessageIs('The "id" route parameter value given does not match the regular expression.');
 
         $route->getURL(['id' => '42abc']);
     }

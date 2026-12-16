@@ -3,3 +3,4 @@ doc/code
 doc/api
 *.bak
 *.cache
+/doc/api

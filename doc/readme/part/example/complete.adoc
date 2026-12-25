@@ -43,7 +43,7 @@ But now we're adding a view template to the mix. Not that this does much, but it
 [source,phtml]
 ----
 ...
-<a class="menu-item" href="<?=$route->url('product', ['product' => $item['id']])?>"><?=$item['name_long']?></a>
+<a class="menu-item" href="<?=$router->url('product', ['product' => $item['id']])?>"><?=$item['name_long']?></a>
 ...
 ----
 

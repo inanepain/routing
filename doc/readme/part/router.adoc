@@ -59,6 +59,8 @@ $router->addRoutes([
 
 CAUTION: An entry that is neither an existing class nor a configuration array raises an `InvalidRouteException`.
 
+CAUTION: `match()` currently compares route paths with the full request path; the base uri is only removed from `RouteMatch::uri` and prefixed onto generated urls.
+
 TIP: `setBaseURI()` sets the base uri after construction; both it and `addRoutes()` return the router so calls may be chained.
 
 == Matching a request

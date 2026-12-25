@@ -5,3 +5,7 @@
 ----
 composer require {pkg-id}
 ----
+
+.Requirements
+* PHP 8.6 or later
+* `inanepain/http` (installed by Composer)

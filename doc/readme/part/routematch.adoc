@@ -18,7 +18,7 @@ Since *1.4.0* `Router::match()` returns a `Inane\Routing\RouteMatch` describing 
 
 |`uri`
 |`string`
-|The uri used for matching, with the base uri already removed.
+|The request path with the base uri removed.
 
 |`params`
 |`array`
@@ -66,6 +66,9 @@ use Inane\Routing\RouteMatch;
 RouteMatch::$stripClass = 'Action';
 RouteMatch::$stripMethod = 'Handler';
 
-// or take over completely
-$match = new RouteMatch($route, static fn(string $class, string $method): string => "$class.$method");
+// or take over completely; the first argument is the route data array
+$match = new RouteMatch(
+    ['class' => BlogController::class, 'method' => 'postTask'],
+    static fn(string $class, string $method): string => "$class.$method",
+);
 ----

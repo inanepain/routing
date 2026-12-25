@@ -34,8 +34,8 @@ Hope that gets you thinking about *Attributes* in a new, more realistic manor th
 
 |`methods`
 |`HttpMethod[]` or `string[]`
-|all methods
-|Http methods the route answers to. Strings are converted to `Inane\Http\HttpMethod` cases.
+|see note
+|Http methods the route answers to. Upper-case strings are converted to `Inane\Http\HttpMethod` cases.
 
 |`extra`
 |`null\|array\|Options`
@@ -43,7 +43,7 @@ Hope that gets you thinking about *Attributes* in a new, more realistic manor th
 |Totally custom values attached to the route, read back with `property()`.
 |===
 
-NOTE: Since *1.1.0* `methods` defaults to all http methods: `GET`, `POST`, `PUT`, `DELETE`, `PATCH` and `OPTIONS`.
+NOTE: Since *1.1.0* `methods` defaults to the common http methods: `GET`, `POST`, `PUT`, `DELETE`, `PATCH` and `OPTIONS`.
 
 .Route attribute
 [source,php]
@@ -67,7 +67,9 @@ class BlogController {
 
 === Parameters
 
-A placeholder without a regular expression falls back to `Route::DEFAULT_REGEX` (`[\w\-\.]+`), so it matches a single path segment of word characters, hyphens and periods.
+A placeholder without a regular expression falls back to `Route::DEFAULT_REGEX` (`[\w\-\.]+`), which `getURL()` uses to validate values: word characters, hyphens and periods.
+
+CAUTION: `Router::match()` currently uses the narrower `[\w\-]+` for such placeholders, so a segment containing a period only matches with an explicit expression, e.g. `{file<[\w\-\.]+>}`.
 
 * `hasParams()` - does the path contain any placeholders.
 * `fetchParams()` - placeholder names as keys with their regular expression (empty when the default applies) as value.

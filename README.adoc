@@ -45,6 +45,10 @@ In short: mark the controller methods you want reachable with the `Route` attrib
 composer require {pkg-id}
 ----
 
+.Requirements
+* PHP 8.6 or later
+* `inanepain/http` (installed by Composer)
+
 :leveloffset!:
 
 <<<
@@ -87,8 +91,8 @@ Hope that gets you thinking about *Attributes* in a new, more realistic manor th
 
 |`methods`
 |`HttpMethod[]` or `string[]`
-|all methods
-|Http methods the route answers to. Strings are converted to `Inane\Http\HttpMethod` cases.
+|see note
+|Http methods the route answers to. Upper-case strings are converted to `Inane\Http\HttpMethod` cases.
 
 |`extra`
 |`null\|array\|Options`
@@ -96,7 +100,7 @@ Hope that gets you thinking about *Attributes* in a new, more realistic manor th
 |Totally custom values attached to the route, read back with `property()`.
 |===
 
-NOTE: Since *1.1.0* `methods` defaults to all http methods: `GET`, `POST`, `PUT`, `DELETE`, `PATCH` and `OPTIONS`.
+NOTE: Since *1.1.0* `methods` defaults to the common http methods: `GET`, `POST`, `PUT`, `DELETE`, `PATCH` and `OPTIONS`.
 
 .Route attribute
 [source,php]
@@ -120,7 +124,9 @@ class BlogController {
 
 === Parameters
 
-A placeholder without a regular expression falls back to `Route::DEFAULT_REGEX` (`[\w\-\.]+`), so it matches a single path segment of word characters, hyphens and periods.
+A placeholder without a regular expression falls back to `Route::DEFAULT_REGEX` (`[\w\-\.]+`), which `getURL()` uses to validate values: word characters, hyphens and periods.
+
+CAUTION: `Router::match()` currently uses the narrower `[\w\-]+` for such placeholders, so a segment containing a period only matches with an explicit expression, e.g. `{file<[\w\-\.]+>}`.
 
 * `hasParams()` - does the path contain any placeholders.
 * `fetchParams()` - placeholder names as keys with their regular expression (empty when the default applies) as value.
@@ -214,6 +220,8 @@ $router->addRoutes([
 ----
 
 CAUTION: An entry that is neither an existing class nor a configuration array raises an `InvalidRouteException`.
+
+CAUTION: `match()` currently compares route paths with the full request path; the base uri is only removed from `RouteMatch::uri` and prefixed onto generated urls.
 
 TIP: `setBaseURI()` sets the base uri after construction; both it and `addRoutes()` return the router so calls may be chained.
 
@@ -320,7 +328,7 @@ Since *1.4.0* `Router::match()` returns a `Inane\Routing\RouteMatch` describing 
 
 |`uri`
 |`string`
-|The uri used for matching, with the base uri already removed.
+|The request path with the base uri removed.
 
 |`params`
 |`array`
@@ -368,8 +376,11 @@ use Inane\Routing\RouteMatch;
 RouteMatch::$stripClass = 'Action';
 RouteMatch::$stripMethod = 'Handler';
 
-// or take over completely
-$match = new RouteMatch($route, static fn(string $class, string $method): string => "$class.$method");
+// or take over completely; the first argument is the route data array
+$match = new RouteMatch(
+    ['class' => BlogController::class, 'method' => 'postTask'],
+    static fn(string $class, string $method): string => "$class.$method",
+);
 ----
 
 :leveloffset!:
@@ -588,7 +599,7 @@ But now we're adding a view template to the mix. Not that this does much, but it
 [source,phtml]
 ----
 ...
-<a class="menu-item" href="<?=$route->url('product', ['product' => $item['id']])?>"><?=$item['name_long']?></a>
+<a class="menu-item" href="<?=$router->url('product', ['product' => $item['id']])?>"><?=$item['name_long']?></a>
 ...
 ----
 

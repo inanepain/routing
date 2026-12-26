@@ -58,7 +58,7 @@ use const PREG_OFFSET_CAPTURE;
  *
  * inane-fw
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class AttributeRouteCollector {
     //#region Properties

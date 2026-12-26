@@ -28,7 +28,7 @@ namespace Inane\Routing\Exception;
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class InvalidRouteException extends InvalidArgumentException {
     // base code for invalid argument exceptions

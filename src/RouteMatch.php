@@ -43,7 +43,7 @@ use const false;
  *
  * // TODO: version bump
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class RouteMatch {
     /**

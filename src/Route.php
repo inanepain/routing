@@ -39,7 +39,7 @@ use function sprintf;
 /**
  * Route
  *
- * @version 1.2.0
+ * @version $Version$
  */
 #[\Attribute(\Attribute::TARGET_METHOD | \Attribute::IS_REPEATABLE)]
 class Route {

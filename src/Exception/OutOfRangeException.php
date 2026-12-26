@@ -29,7 +29,7 @@ use Inane\Stdlib\Exception\OutOfRangeException as InaneOutOfRangeException;
  * Exception thrown when an illegal index was requested. This represents errors that should be detected at compile time.
  *
  * @implements \Inane\Stdlib\Exception\ExceptionInterface
- * @version 0.1.0
+ * @version $Version$
  */
 class OutOfRangeException extends InaneOutOfRangeException {
 }

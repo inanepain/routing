@@ -56,7 +56,7 @@ use const true;
 /**
  * Router
  *
- * @version 1.4.0
+ * @version $Version$
  */
 class Router {
     /**

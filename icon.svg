@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#7a00ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="14" cy="40" r="5"/>
-  <path d="M58 18 H36 V62 H58"/>
-  <path d="M19 40 H58"/>
-  <circle cx="64" cy="18" r="6"/>
-  <circle cx="64" cy="40" r="6" fill="#7a00ff"/>
-  <circle cx="64" cy="62" r="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#7a00ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 15 V34 H62 V15"/>
+  <path d="M33 15 V34"/>
+  <path d="M47 15 V34"/>
+  <path d="M28 34 C28 42 32 44 32 48 V66 C32 74 48 74 48 66 V48 C48 44 52 42 52 34"/>
 </svg>

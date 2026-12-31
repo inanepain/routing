@@ -25,6 +25,7 @@
 * *new*: `Route::active` is set on a successful match.
 * *update*: the `Route` attribute is repeatable.
 * *update*: PHP 8.6 or later is now required.
+* *update*: package icon.
 
 :leveloffset!:
 :leveloffset: +2
